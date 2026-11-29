@@ -8,6 +8,7 @@ import SearchModal from '../components/SearchModal.astro';
 import ShortcutsModal from '../components/ShortcutsModal.astro';
 import EasterEggs from '../components/EasterEggs.astro';
 import AtriEgg from '../components/AtriEgg.astro';
+import ViewCounter from '../components/ViewCounter.astro';
 import { SITE } from '../site.config';
 
 interface Props {
@@ -95,6 +96,7 @@ const ogImage = new URL(image || '/og/home.svg', SITE.url).toString();
     <ShortcutsModal />
     <EasterEggs />
     <AtriEgg />
+    <ViewCounter />
 
     <!-- Delegated cursor spotlight + DevTools console Easter egg -->
     <script is:inline>

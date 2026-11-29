@@ -56,6 +56,11 @@ export const SITE = {
     mapping: 'pathname',
     lang: 'zh-CN',
   },
+  /**
+   * 独立 Cloudflare Worker 浏览量计数服务（workers/views）
+   * 若服务未部署或超出免费额度，前端会自动静默隐藏计数，不影响主站任何功能。
+   */
+  viewsApi: 'https://views.ankaanka.org',
 } as const;
 
 export const PROJECTS: ProjectItem[] = [

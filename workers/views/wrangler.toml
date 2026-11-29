@@ -1,0 +1,20 @@
+name = "anka-blog-views"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# 自动绑定自定义子域名（ankaanka.org DNS 已在 Cloudflare 上）
+routes = [
+  { pattern = "views.ankaanka.org", custom_domain = true }
+]
+
+# 推荐：Cloudflare D1（免费 10 万次写/天、500 万次读/天，原子自增）
+# 执行 `npx wrangler d1 create anka-blog-views` 后把返回的 database_id 填到下面：
+[[d1_databases]]
+binding = "DB"
+database_name = "anka-blog-views"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# 备选：如果更想用 KV，注释掉上面的 [[d1_databases]]，取消下面注释并填入 id：
+# [[kv_namespaces]]
+# binding = "VIEWS_KV"
+# id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

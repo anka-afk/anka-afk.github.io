@@ -59,6 +59,13 @@ const showTagFilter = posts.length >= 6 && allTags.length > 1;
                 <time>{formatDate(post.data.publishedAt)}</time>
                 <span>·</span>
                 <span>约 {mins} 分钟</span>
+                <span
+                  data-view-wrap={`/blog/${post.id}`}
+                  class="hidden items-center gap-2"
+                >
+                  <span>·</span>
+                  <span><span data-view-num></span> 次阅读</span>
+                </span>
               </div>
 
               <h2 class="mt-1.5 text-lg font-bold text-[var(--text)] transition-colors group-hover:text-[var(--accent)] sm:text-xl">
